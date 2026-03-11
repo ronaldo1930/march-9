@@ -1,212 +1,183 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <title>Happy Birthday Saujanya 🎂</title>
-
 <style>
-
 body{
-margin:0;
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-font-family:Arial;
-text-align:center;
-color:white;
-overflow:hidden;
-background:linear-gradient(270deg,#ff758c,#ff7eb3,#6a11cb,#2575fc);
-background-size:800% 800%;
-animation:bgmove 12s infinite alternate;
+    margin:0;
+    font-family:Arial, sans-serif;
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    background:#120050;
 }
-
-@keyframes bgmove{
-0%{background-position:0% 50%}
-100%{background-position:100% 50%}
-}
-
+/* CARD */
 .card{
-background:rgba(255,255,255,0.15);
-padding:40px;
-border-radius:20px;
-backdrop-filter:blur(10px);
+    position:relative;
+    z-index:2;
+    background:rgba(0,0,0,0.5);
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
 }
-
+/* TITLE */
 h1{
-font-size:50px;
-animation:glow 2s infinite alternate;
+    font-size:50px;
+    animation:glow 2s infinite alternate;
 }
-
 @keyframes glow{
-from{text-shadow:0 0 10px white}
-to{text-shadow:0 0 30px pink}
+    0%{text-shadow:0 0 10px #fff;}
+    100%{text-shadow:0 0 30px #ff4081;}
 }
-
+/* TYPING MESSAGE */
 #message{
-font-size:22px;
-height:40px;
-margin-top:10px;
+    font-size:22px;
+    height:40px;
+    margin-top:15px;
 }
-
-button{
-margin:10px;
-padding:12px 25px;
-font-size:18px;
-border:none;
-border-radius:30px;
-cursor:pointer;
-background:white;
-color:#ff4081;
+/* CAKE */
+#cake-container{
+    position:relative;
+    width:150px;
+    height:150px;
+    margin:20px auto;
+    cursor:pointer;
 }
-
-button:hover{
-transform:scale(1.1);
+.cake-half{
+    position:absolute;
+    width:50%;
+    height:100%;
+    top:0;
+    background:linear-gradient(to bottom,#ff6b81,#ff4081);
+    border-radius:0 0 20px 20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:80px;
+    color:white;
+    transition: all 1s ease;
 }
-
-/* cake */
-
-#cake{
-font-size:90px;
-margin-top:20px;
-}
-
-/* balloons */
-
+/* BALLOONS */
 .balloon{
-position:absolute;
-bottom:-100px;
-width:40px;
-height:55px;
-border-radius:50%;
-animation:float 8s linear infinite;
+    position:absolute;
+    bottom:-100px;
+    width:40px;
+    height:55px;
+    border-radius:50%;
+    animation:float 8s linear infinite;
 }
-
 @keyframes float{
-from{transform:translateY(0)}
-to{transform:translateY(-120vh)}
+    from{transform:translateY(0);}
+    to{transform:translateY(-120vh);}
 }
-
-/* pop blast */
-
+/* CONFETTI */
 .pop{
-position:absolute;
-width:8px;
-height:8px;
-border-radius:50%;
-animation:blast 1s linear forwards;
+    position:absolute;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    animation:blast 1s linear forwards;
 }
-
 @keyframes blast{
-from{
-transform:scale(1);
-opacity:1;
+    from{transform:scale(1);opacity:1;}
+    to{transform:translate(var(--x),var(--y)) scale(2);opacity:0;}
 }
-to{
-transform:translate(var(--x),var(--y)) scale(2);
-opacity:0;
+/* SPARKLE PARTICLES */
+.sparkle{
+    position:absolute;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:white;
+    animation:sparkleAnim 1s linear forwards;
 }
+@keyframes sparkleAnim{
+    0%{opacity:1;transform:translate(0,0) scale(1);}
+    100%{opacity:0;transform:translate(var(--x),var(--y)) scale(2);}
 }
-
 </style>
 </head>
-
 <body>
-
 <div class="card">
+    <h1>🎉 Happy Birthday MENTAL 🎂</h1>
+    <div id="message"></div>
 
-<h1>🎉 Happy Birthday Saujanya 🎂</h1>
-
-<div id="message"></div>
-
-<div id="cake">🎂</div>
-
-<button onclick="cutCake()">Cut Cake 🎂</button>
-
+    <div id="cake-container">
+        <div class="cake-half" id="left-half">🎂</div>
+        <div class="cake-half" id="right-half" style="right:0; left:auto;">🎂</div>
+    </div>
 </div>
 
-<!-- AUTOPLAY REMO BGM -->
-<audio autoplay loop>
-<source src="remo_bgm.mp3" type="audio/mpeg">
-</audio>
-
 <script>
-
-/* typing message */
-
-const text="Saujanya, may your birthday be filled with happiness, laughter and beautiful memories 💖";
+// Typing message
+const text="May your birthday be filled with love, laughter, and endless happiness 💖 pray to god and click  the cake ra ";
 let i=0;
-
 function typing(){
-if(i<text.length){
-document.getElementById("message").innerHTML+=text.charAt(i);
-i++;
-setTimeout(typing,50);
+    if(i<text.length){
+        document.getElementById("message").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,50);
+    }
 }
-}
-
 typing();
 
-
-/* balloons */
-
+// Balloons
 function createBalloon(){
-
-let b=document.createElement("div");
-b.classList.add("balloon");
-
-b.style.left=Math.random()*100+"vw";
-b.style.background="hsl("+Math.random()*360+",70%,60%)";
-
-document.body.appendChild(b);
-
-setTimeout(()=>{b.remove()},8000);
-
+    let b=document.createElement("div");
+    b.classList.add("balloon");
+    b.style.left=Math.random()*100+"vw";
+    b.style.background="hsl("+Math.random()*360+",70%,60%)";
+    document.body.appendChild(b);
+    setTimeout(()=>b.remove(),8000);
 }
-
 setInterval(createBalloon,600);
 
-
-/* pop blast */
-
+// Pop blast
 function popBlast(){
-
-for(let i=0;i<80;i++){
-
-let p=document.createElement("div");
-p.classList.add("pop");
-
-p.style.left="50%";
-p.style.top="50%";
-
-p.style.background="hsl("+Math.random()*360+",80%,60%)";
-
-let x=(Math.random()*600-300)+"px";
-let y=(Math.random()*600-300)+"px";
-
-p.style.setProperty('--x',x);
-p.style.setProperty('--y',y);
-
-document.body.appendChild(p);
-
-setTimeout(()=>p.remove(),1000);
-
+    for(let i=0;i<100;i++){
+        let p=document.createElement("div");
+        p.classList.add("pop");
+        p.style.left="50%";
+        p.style.top="50%";
+        p.style.background="hsl("+Math.random()*360+",80%,60%)";
+        let x=(Math.random()*600-300)+"px";
+        let y=(Math.random()*600-300)+"px";
+        p.style.setProperty('--x',x);
+        p.style.setProperty('--y',y);
+        document.body.appendChild(p);
+        setTimeout(()=>p.remove(),1000);
+    }
 }
 
+// Sparkle particles
+function sparkle(){
+    for(let i=0;i<50;i++){
+        let s=document.createElement("div");
+        s.classList.add("sparkle");
+        s.style.left="50%";
+        s.style.top="50%";
+        let x=(Math.random()*300-150)+"px";
+        let y=(Math.random()*300-150)+"px";
+        s.style.setProperty('--x',x);
+        s.style.setProperty('--y',y);
+        document.body.appendChild(s);
+        setTimeout(()=>s.remove(),1000);
+    }
 }
 
-
-/* cake cutting */
-
-function cutCake(){
-
-document.getElementById("cake").innerHTML="🍰";
-
-popBlast();
-
-}
-
+// Cake cutting animation
+document.getElementById("cake-container").addEventListener("click",()=>{
+    const left=document.getElementById("left-half");
+    const right=document.getElementById("right-half");
+    left.style.transform="translateX(-150px) rotate(-15deg)";
+    right.style.transform="translateX(150px) rotate(15deg)";
+    popBlast();
+    sparkle();
+});
 </script>
-
 </body>
 </html>
